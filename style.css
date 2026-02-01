@@ -1,0 +1,143 @@
+/* Import a cute, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Animated Mesh Gradient to remove "emptiness" */
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* The Glassmorphism Card */
+.container {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 25px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #4a4a4a;
+    font-size: 2.2rem;
+    line-height: 1.3;
+    /* Subtle text entrance animation */
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container .tenor-gif-embed {
+    width: 280px !important;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.container .btn {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+/* Styled Buttons */
+.btn a {
+    text-decoration: none;
+    color: #fff;
+    background: #ff4d6d;
+    /* Romantic Pink/Red */
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn a:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 20px rgba(255, 77, 109, 0.4);
+    background: #ff758f;
+}
+
+/* The "No" button should look less "primary" */
+#move-random,
+a[href*="no.html"] {
+    background: #ffffff;
+    color: #ff4d6d;
+    border: 2px solid #ff4d6d;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Floating Hearts Background Elements */
+.bg-heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 20px;
+    z-index: 1;
+    animation: floatUp 6s linear infinite;
+    bottom: -10%;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
